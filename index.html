@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WonderDrobe — A Little Wardrobe for Big Imaginations</title>
+  <meta name="description" content="Open a wardrobe. Discover a world. Step into WonderDrobe's interactive children's storybook of plush friends, occupation dress-up, audio stories, and creative play.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 10 Q16 2 27 10 L27 29 L5 29 Z' fill='%23E7BE81' stroke='%235D4031' stroke-width='2.5'/%3E%3Cline x1='16' y1='6' x2='16' y2='29' stroke='%235D4031' stroke-width='2'/%3E%3Ccircle cx='13' cy='18' r='1.5' fill='%235D4031'/%3E%3Ccircle cx='19' cy='18' r='1.5' fill='%235D4031'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css?v=4">
+  <link rel="stylesheet" href="styles/main.css?v=4">
+</head>
+<body class="paper-grain">
+  <a href="#main-content" class="skip-link">Skip to storybook</a>
+
+  <!-- Sticky Storybook Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="#home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="18" rx="3" fill="#DFAA6B" stroke="#4F2C14" stroke-width="2"/>
+            <line x1="12" y1="3" x2="12" y2="21" stroke="#4F2C14" stroke-width="2"/>
+            <circle cx="9.5" cy="12" r="1.2" fill="#4F2C14"/>
+            <circle cx="14.5" cy="12" r="1.2" fill="#4F2C14"/>
+          </svg>
+        </span>
+        <span>WonderDrobe</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#home" data-nav="home" aria-current="page">HOME</a></li>
+          <li><a href="#our-story" data-nav="our-story">OUR STORY</a></li>
+          <li><a href="#explore" data-nav="explore">EXPLORE</a></li>
+          <li><a href="#play-learn" data-nav="play-learn">PLAY &amp; LEARN</a></li>
+          <li><a href="#for-parents" data-nav="for-parents">FOR PARENTS</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-stop-btn" id="header-stop-voice" hidden>
+          <span aria-hidden="true">⏹</span>
+          <span>Stop Voice</span>
+        </button>
+        <button type="button" class="sound-toggle" id="global-sound-toggle" aria-pressed="true">
+          <span aria-hidden="true" id="sound-toggle-icon">🔊</span>
+          <span id="sound-toggle-label">Sound: On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================
+         1. HOMEPAGE – ENTER THE WONDER WORLD
+         ====================================================== -->
+    <section id="home" class="hero-section">
+      <div class="hero-sky-doodles" aria-hidden="true">
+        <svg class="cloud-float cloud-1" viewBox="0 0 140 70" fill="none">
+          <path d="M16 54 Q14 34 36 32 Q48 12 76 22 Q98 16 108 36 Q126 38 122 54 Z" fill="#FFFFFF" stroke="#4F2C14" stroke-width="2.5"/>
+        </svg>
+        <svg class="cloud-float cloud-2" viewBox="0 0 150 75" fill="none">
+          <path d="M18 58 Q16 36 40 34 Q54 14 84 24 Q108 18 118 38 Q136 42 132 58 Z" fill="#FFFFFF" stroke="#4F2C14" stroke-width="2.5"/>
+        </svg>
+        <svg class="star-doodle-1" viewBox="0 0 40 40" fill="none">
+          <polygon points="20,4 24,14 35,15 27,22 29,33 20,27 11,33 13,22 5,15 16,14" fill="#FFE066" stroke="#4F2C14" stroke-width="2"/>
+        </svg>
+        <svg class="star-doodle-2" viewBox="0 0 40 40" fill="none">
+          <polygon points="20,4 24,14 35,15 27,22 29,33 20,27 11,33 13,22 5,15 16,14" fill="#FFD8E3" stroke="#4F2C14" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-brand-pill">
+            <span aria-hidden="true">✨</span>
+            <span>WonderDrobe &bull; Open a wardrobe. Discover a world.</span>
+          </div>
+          <h1 class="hero-title">
+            A little wardrobe.<br>
+            A <span class="highlight-word">world of dreams!</span>
+          </h1>
+          <p class="hero-subtitle">
+            Come along with our little friends and discover who you can be today.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-coral btn-lg" id="open-wardrobe-btn">
+              <span aria-hidden="true">🚪</span>
+              <span>OPEN THE WARDROBE</span>
+            </button>
+            <button type="button" class="speaker-btn" id="hero-speaker-btn" aria-pressed="false">
+              <span aria-hidden="true">🔈</span>
+              <span>Hear Welcome</span>
+              <span class="speaker-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+            <button type="button" class="stop-voice-btn" id="hero-stop-btn" aria-label="Stop welcome voice" disabled>
+              <span aria-hidden="true">⏹</span>
+              <span>Stop</span>
+            </button>
+          </div>
+
+          <div class="hero-caption-box" id="hero-caption-box" aria-live="polite"></div>
+        </div>
+
+        <!-- Dreamy Packaging-Inspired Illustrated Wardrobe Stage -->
+        <div class="hero-stage">
+          <div class="hero-scene-wrap">
+            <!-- Dreamy Cut-Paper Landscape Backdrop (Inspired by Packaging) -->
+            <svg class="hero-landscape-svg" viewBox="0 0 800 550" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="800" height="550" fill="#F6EAD8"/>
+              <!-- Signature Packaging Top Corner Shapes -->
+              <path d="M0 0 L195 0 Q145 68 72 86 Q24 98 0 112 Z" fill="#EB9D8E" opacity="0.68"/>
+              <path d="M295 0 Q400 54 505 0 Z" fill="#F4C86A" opacity="0.55"/>
+              <path d="M605 0 L800 0 L800 94 Q718 86 664 56 Q624 34 605 0 Z" fill="#8FAFD1" opacity="0.68"/>
+              <!-- Soft Cut-Paper Clouds -->
+              <path d="M96 156 Q92 134 116 130 Q128 110 156 118 Q180 110 194 132 Q212 136 206 156 Z" fill="#94B3D4" opacity="0.9"/>
+              <path d="M610 132 Q606 112 628 108 Q640 90 666 96 Q688 90 700 110 Q716 114 712 132 Z" fill="#94B3D4" opacity="0.9"/>
+              <!-- Soft Paper Rainbow Arch -->
+              <path d="M145 365 A255 255 0 0 1 655 365" fill="none" stroke="#EC9B92" stroke-width="16" stroke-linecap="round" opacity="0.62"/>
+              <path d="M163 365 A237 237 0 0 1 637 365" fill="none" stroke="#F2C55C" stroke-width="16" stroke-linecap="round" opacity="0.65"/>
+              <path d="M181 365 A219 219 0 0 1 619 365" fill="none" stroke="#8FAFD1" stroke-width="16" stroke-linecap="round" opacity="0.62"/>
+              <!-- Matte Lineless Cut-Paper Hills -->
+              <path d="M-10 550 Q55 385 185 425 Q265 450 315 550 Z" fill="#8FAFD1"/>
+              <path d="M175 550 Q260 412 390 432 Q490 448 545 550 Z" fill="#9FB376"/>
+              <path d="M405 550 Q525 405 660 432 Q730 448 765 550 Z" fill="#F2C55C"/>
+              <path d="M615 550 Q695 395 810 422 L810 550 Z" fill="#EC9B92"/>
+              <path d="M0 472 Q220 442 440 474 Q640 500 800 462 L800 550 L0 550 Z" fill="#F5DFB5" opacity="0.78"/>
+              <!-- Swaying Tulips & Botanicals -->
+              <g class="sway-flower" transform="translate(58 468)">
+                <path d="M0 0 Q-2 -20 0 -38" fill="none" stroke="#8CA667" stroke-width="4" stroke-linecap="round"/>
+                <path d="M-12 -40 Q-14 -60 -3 -51 Q0 -65 3 -51 Q14 -60 12 -40 Q9 -30 0 -30 Q-9 -30 -12 -40 Z" fill="#EC9B92"/>
+              </g>
+              <g class="sway-flower" transform="translate(744 466)">
+                <path d="M0 0 Q-2 -20 0 -38" fill="none" stroke="#8CA667" stroke-width="4" stroke-linecap="round"/>
+                <path d="M-12 -40 Q-14 -60 -3 -51 Q0 -65 3 -51 Q14 -60 12 -40 Q9 -30 0 -30 Q-9 -30 -12 -40 Z" fill="#F2C55C"/>
+              </g>
+            </svg>
+
+            <!-- Bare-headed Milo & Maya (Seamless SVG) + Interactive Arched Wardrobe -->
+            <div class="wardrobe-interactive">
+              <div class="hero-duo-stage gentle-bob" id="hero-duo-stage"></div>
+
+              <div
+                class="wardrobe-cabinet"
+                id="hero-wardrobe"
+                role="button"
+                tabindex="0"
+                aria-label="Open the magical WonderDrobe wardrobe doors"
+                aria-expanded="false"
+              >
+                <div class="wardrobe-cornice"></div>
+                <div class="wardrobe-magic-burst" aria-hidden="true">
+                  <svg viewBox="0 0 340 240" fill="none">
+                    <!-- Signature Packaging 3 Sunburst Dashes above Arch -->
+                    <g stroke="#F2A83B" stroke-width="5.5" stroke-linecap="round">
+                      <line x1="170" y1="6" x2="170" y2="26"/>
+                      <line x1="136" y1="16" x2="146" y2="34"/>
+                      <line x1="204" y1="16" x2="194" y2="34"/>
+                    </g>
+                    <!-- Emerging Clouds, Stars, Flowers & Profession Objects -->
+                    <path d="M22 68 Q20 52 36 50 Q44 38 62 44 Q76 46 74 68 Z" fill="#94B3D4" opacity="0.95"/>
+                    <path d="M268 72 Q266 56 282 54 Q292 42 308 48 Q322 50 320 72 Z" fill="#FFD8E3" stroke="#5D4031" stroke-width="2"/>
+                    <path d="M52 24 Q54 34 64 36 Q54 38 52 48 Q50 38 40 36 Q50 34 52 24 Z" fill="#F2C55C"/>
+                    <path d="M286 24 Q288 34 298 36 Q288 38 286 48 Q284 38 274 36 Q284 34 286 24 Z" fill="#EC9B92"/>
+                    <!-- Mini Pastel Packaging Tiles Emerging -->
+                    <g transform="translate(28 134) rotate(-8)">
+                      <rect x="-18" y="-18" width="36" height="36" rx="9" fill="#CBE7FF" stroke="#5D4031" stroke-width="2.2"/>
+                      <path d="M-8 -8 Q-8 4 0 4 Q8 4 8 -8" fill="none" stroke="#5D4031" stroke-width="2.4"/>
+                      <circle cx="0" cy="9" r="3.5" fill="#FFF" stroke="#5D4031" stroke-width="1.8"/>
+                    </g>
+                    <g transform="translate(312 134) rotate(8)">
+                      <rect x="-18" y="-18" width="36" height="36" rx="9" fill="#FFE382" stroke="#5D4031" stroke-width="2.2"/>
+                      <circle cx="0" cy="0" r="8" fill="#E55E4B" stroke="#5D4031" stroke-width="1.8"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="wardrobe-body">
+                  <!-- Hand-painted Wardrobe Interior -->
+                  <picture class="wardrobe-interior-img">
+                    <source srcset="assets/images/hero-wardrobe-interior.webp?v=4" type="image/webp">
+                    <img
+                      src="assets/images/hero-wardrobe-interior.jpg?v=4"
+                      alt="Inside the glowing wooden wardrobe with hanging outfits and woven baskets"
+                      width="317"
+                      height="484"
+                      fetchpriority="high"
+                    >
+                  </picture>
+
+                  <div class="wardrobe-door wardrobe-door-left"></div>
+                  <div class="wardrobe-door wardrobe-door-right"></div>
+                  <span class="wardrobe-hint-pill">Tap doors to peek!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dotted Storybook Trail -->
+    <div class="story-trail" aria-hidden="true">
+      <svg viewBox="0 0 240 60" fill="none">
+        <path d="M120 4 C90 22, 150 38, 120 56" stroke="#8A5024" stroke-width="3.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <circle cx="120" cy="30" r="5" fill="#FFE066" stroke="#4F2C14" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- ======================================================
+         2. INTERACTIVE STORYBOARD – "THE LITTLE WARDROBE OF BIG DREAMS"
+         ====================================================== -->
+    <section id="our-story" class="story-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">📖 Interactive Picture Book</span>
+          <h2 class="section-title">The Little Wardrobe of Big Dreams</h2>
+          <p class="section-sub">Turn the pages, tap the speaker to listen, and explore surprises inside every scene.</p>
+        </div>
+
+        <article class="storybook-spread" aria-label="Interactive six-scene storybook">
+          <!-- Visual Story Journey Progress Indicator -->
+          <nav class="story-progress" aria-label="Story scenes" id="story-progress-nav"></nav>
+
+          <div class="story-book-grid">
+            <div>
+              <div class="story-canvas-frame">
+                <div class="story-scene-art" id="story-scene-art"></div>
+                <div class="scene-surprise-toast" id="scene-surprise-toast" aria-live="polite"></div>
+              </div>
+              <div class="story-interactive-chips" id="story-surprise-chips" aria-label="Scene surprises"></div>
+            </div>
+
+            <div class="story-page-text">
+              <span class="story-chapter-tag" id="story-badge">Scene 1 of 6</span>
+              <h3 class="story-scene-heading" id="story-scene-title">Two Little Friends</h3>
+              <p class="story-sentence" id="story-scene-sentence">
+                Once upon a time, two little friends had a very big imagination.
+              </p>
+
+              <!-- Play / Pause / Stop / Replay Audio Controls -->
+              <div class="story-audio-bar" role="group" aria-label="Scene narration controls">
+                <button type="button" class="speaker-btn" id="story-play-btn" aria-pressed="false">
+                  <span aria-hidden="true">🔊</span>
+                  <span id="story-play-label">Listen</span>
+                  <span class="speaker-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+                </button>
+                <button type="button" class="audio-mini-btn" id="story-pause-btn" disabled>
+                  <span aria-hidden="true">⏸️</span>
+                  <span>Pause</span>
+                </button>
+                <button type="button" class="stop-voice-btn" id="story-stop-btn" aria-label="Stop story narration" disabled>
+                  <span aria-hidden="true">⏹</span>
+                  <span>Stop</span>
+                </button>
+                <button type="button" class="audio-mini-btn" id="story-replay-btn">
+                  <span aria-hidden="true">🔁</span>
+                  <span>Replay</span>
+                </button>
+              </div>
+
+              <div class="caption-strip" id="story-caption-strip" aria-live="polite">
+                <span aria-hidden="true">💬</span>
+                <span id="story-caption-text">Caption: "Once upon a time, two little friends had a very big imagination."</span>
+              </div>
+
+              <div class="story-nav-row">
+                <button type="button" class="btn btn-paper" id="story-prev-btn">
+                  <span aria-hidden="true">⬅️</span>
+                  <span>Previous</span>
+                </button>
+                <button type="button" class="btn btn-blue" id="story-next-btn">
+                  <span>Next Page</span>
+                  <span aria-hidden="true">➡️</span>
+                </button>
+                <a href="#explore" class="btn btn-coral" id="story-lets-play-btn" hidden>
+                  <span>LET'S PLAY!</span>
+                  <span aria-hidden="true">✨</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="story-trail" aria-hidden="true">
+      <svg viewBox="0 0 240 60" fill="none">
+        <path d="M120 4 C150 22, 90 38, 120 56" stroke="#8A5024" stroke-width="3.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <circle cx="120" cy="30" r="5" fill="#FF886B" stroke="#4F2C14" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- ======================================================
+         3. CHOOSE YOUR ADVENTURE – INTERACTIVE PLAY
+         ====================================================== -->
+    <section id="explore" class="explore-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">🎭 Dress-Up &amp; Role-Play</span>
+          <h2 class="section-title">Choose Your Adventure</h2>
+          <p class="section-sub">Pick a friend and tap an outfit from the wardrobe to see their tools and hear their story!</p>
+        </div>
+
+        <div class="friend-picker-bar" role="group" aria-label="Choose which plush friend tries on the outfit">
+          <span class="hand-note">Who is trying on the outfit?</span>
+          <button type="button" class="friend-chip" data-friend-pick="milo" aria-pressed="true">
+            <span aria-hidden="true">🌻</span>
+            <span>Milo</span>
+          </button>
+          <button type="button" class="friend-chip" data-friend-pick="maya" aria-pressed="false">
+            <span aria-hidden="true">🎀</span>
+            <span>Maya</span>
+          </button>
+        </div>
+
+        <div class="profession-grid" id="profession-cards" role="group" aria-label="Choose a profession"></div>
+
+        <div class="adventure-stage" id="adventure-stage" aria-live="polite">
+          <div class="adventure-character-box" id="adventure-character-art"></div>
+
+          <div class="adventure-details">
+            <span class="story-chapter-tag" id="adventure-role-tag">Doctor Outfit</span>
+            <h3 class="adventure-question" id="adventure-question">Ready to help someone feel better?</h3>
+            <p class="adventure-fact" id="adventure-fact"></p>
+
+            <div>
+              <p class="hand-note" style="margin-block-end: 0.45rem;">Tap an accessory to explore it:</p>
+              <div class="accessories-row" id="adventure-accessories"></div>
+              <p id="accessory-note" style="margin-block-start: 0.55rem; font-size: var(--text-sm); color: var(--ink-soft);"></p>
+            </div>
+
+            <div class="story-audio-bar">
+              <button type="button" class="speaker-btn" id="adventure-speaker-btn" aria-pressed="false">
+                <span aria-hidden="true">🔊</span>
+                <span>Hear Adventure</span>
+                <span class="speaker-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+              </button>
+              <button type="button" class="stop-voice-btn" id="adventure-stop-btn" aria-label="Stop adventure voice" disabled>
+                <span aria-hidden="true">⏹</span>
+                <span>Stop</span>
+              </button>
+              <button type="button" class="btn btn-lavender" id="try-another-adventure-btn">
+                <span aria-hidden="true">🎲</span>
+                <span>Try another adventure</span>
+              </button>
+            </div>
+            <div class="caption-strip" id="adventure-caption-strip">
+              <span aria-hidden="true">💬</span>
+              <span id="adventure-caption-text">Tap "Hear Adventure" to listen!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="story-trail" aria-hidden="true">
+      <svg viewBox="0 0 240 60" fill="none">
+        <path d="M120 4 C90 22, 150 38, 120 56" stroke="#8A5024" stroke-width="3.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <circle cx="120" cy="30" r="5" fill="#C7ECC1" stroke="#4F2C14" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- ======================================================
+         4. MEET OUR LITTLE FRIENDS (PROTOTYPE PHOTOGRAPHS)
+         ====================================================== -->
+    <section id="friends" class="friends-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">🧸 Real Plush Companions</span>
+          <h2 class="section-title">Meet Our Little Friends</h2>
+          <p class="section-sub">Handmade fabric dolls in their everyday floral outfits, with stitched smiles and soft yarn &amp; braided hair.</p>
+        </div>
+
+        <div class="friends-grid" id="friends-grid"></div>
+      </div>
+    </section>
+
+    <div class="story-trail" aria-hidden="true">
+      <svg viewBox="0 0 240 60" fill="none">
+        <path d="M120 4 C150 22, 90 38, 120 56" stroke="#8A5024" stroke-width="3.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <circle cx="120" cy="30" r="5" fill="#E4D3FC" stroke="#4F2C14" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- ======================================================
+         5. LITTLE LEARNING CORNER (4 INTERACTIVE ACTIVITIES)
+         ====================================================== -->
+    <section id="play-learn" class="learning-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">🎨 Play &amp; Learn</span>
+          <h2 class="section-title">Little Learning Corner</h2>
+          <p class="section-sub">Four playful activities for listening, colouring, inventing stories, and discovering helpers.</p>
+        </div>
+
+        <div class="activity-tabs" role="tablist" aria-label="Learning corner activities" id="learning-tablist">
+          <button type="button" role="tab" id="tab-storytime" aria-selected="true" class="activity-tab-btn" data-panel="panel-storytime">
+            <span aria-hidden="true">🎧</span>
+            <span>Story Time</span>
+          </button>
+          <button type="button" role="tab" id="tab-colour" aria-selected="false" class="activity-tab-btn" data-panel="panel-colour">
+            <span aria-hidden="true">🖍️</span>
+            <span>Colour &amp; Create</span>
+          </button>
+          <button type="button" role="tab" id="tab-builder" aria-selected="false" class="activity-tab-btn" data-panel="panel-builder">
+            <span aria-hidden="true">🪄</span>
+            <span>Make Your Own Story</span>
+          </button>
+          <button type="button" role="tab" id="tab-discover" aria-selected="false" class="activity-tab-btn" data-panel="panel-discover">
+            <span aria-hidden="true">🔍</span>
+            <span>Little Discoveries</span>
+          </button>
+        </div>
+
+        <div class="activity-panel-shell">
+          <!-- Activity 1: Story Time -->
+          <div role="tabpanel" id="panel-storytime" aria-labelledby="tab-storytime">
+            <div class="storytime-grid" id="storytime-grid"></div>
+          </div>
+
+          <!-- Activity 2: Colour & Create -->
+          <div role="tabpanel" id="panel-colour" aria-labelledby="tab-colour" hidden>
+            <div class="colour-studio-grid">
+              <div class="colouring-board" id="colouring-board"></div>
+
+              <div>
+                <h3 style="font-size: var(--text-xl); margin-block-end: 0.45rem;">Tap a colour, then tap the picture!</h3>
+                <p style="font-size: var(--text-sm); color: var(--ink-soft);">Pick a page to colour on screen or print a clean sheet for crayons at home.</p>
+
+                <div class="builder-options" style="margin-block-start: 0.8rem;" role="group" aria-label="Colouring sheet template">
+                  <button type="button" class="builder-pill" data-sheet="friends" aria-pressed="true">Milo &amp; Maya</button>
+                  <button type="button" class="builder-pill" data-sheet="wardrobe" aria-pressed="false">Magic Wardrobe</button>
+                  <button type="button" class="builder-pill" data-sheet="astronaut" aria-pressed="false">Space Explorer</button>
+                </div>
+
+                <div class="swatch-grid" id="swatch-grid" role="group" aria-label="Crayon palette"></div>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+                  <button type="button" class="btn btn-paper" id="clear-colour-btn">
+                    <span aria-hidden="true">🧽</span>
+                    <span>Start Fresh</span>
+                  </button>
+                  <button type="button" class="btn btn-green" id="print-colour-btn">
+                    <span aria-hidden="true">🖨️</span>
+                    <span>Print Colouring Sheet</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity 3: Make Your Own Story -->
+          <div role="tabpanel" id="panel-builder" aria-labelledby="tab-builder" hidden>
+            <div class="builder-controls">
+              <div class="builder-group">
+                <h3>1. Pick Friend</h3>
+                <div class="builder-options" role="group" aria-label="Choose story character">
+                  <button type="button" class="builder-pill" data-build-who="milo" aria-pressed="true">Milo</button>
+                  <button type="button" class="builder-pill" data-build-who="maya" aria-pressed="false">Maya</button>
+                  <button type="button" class="builder-pill" data-build-who="both" aria-pressed="false">Milo &amp; Maya</button>
+                </div>
+              </div>
+
+              <div class="builder-group">
+                <h3>2. Pick Profession</h3>
+                <div class="builder-options" role="group" aria-label="Choose story profession">
+                  <button type="button" class="builder-pill" data-build-role="doctor" aria-pressed="true">Doctor</button>
+                  <button type="button" class="builder-pill" data-build-role="firefighter" aria-pressed="false">Firefighter</button>
+                  <button type="button" class="builder-pill" data-build-role="police" aria-pressed="false">Police</button>
+                  <button type="button" class="builder-pill" data-build-role="scientist" aria-pressed="false">Scientist</button>
+                  <button type="button" class="builder-pill" data-build-role="astronaut" aria-pressed="false">Astronaut</button>
+                </div>
+              </div>
+
+              <div class="builder-group">
+                <h3>3. Pick Setting</h3>
+                <div class="builder-options" role="group" aria-label="Choose story setting">
+                  <button type="button" class="builder-pill" data-build-place="meadow" aria-pressed="true">Sunny Meadow</button>
+                  <button type="button" class="builder-pill" data-build-place="clinic" aria-pressed="false">Cozy Clinic</button>
+                  <button type="button" class="builder-pill" data-build-place="town" aria-pressed="false">Friendly Town</button>
+                  <button type="button" class="builder-pill" data-build-place="space" aria-pressed="false">Starry Space</button>
+                  <button type="button" class="builder-pill" data-build-place="lab" aria-pressed="false">Rainbow Lab</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="custom-story-output">
+              <div id="custom-story-art"></div>
+              <div style="display: grid; gap: 0.85rem;">
+                <span class="story-chapter-tag">✨ Your Story Sequence</span>
+                <ol id="custom-story-steps" style="margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 0.45rem; font-family: var(--font-display); font-size: var(--text-base);"></ol>
+                <div class="story-audio-bar">
+                  <button type="button" class="speaker-btn" id="read-custom-story-btn" aria-pressed="false">
+                    <span aria-hidden="true">🔊</span>
+                    <span>Read My Story Aloud</span>
+                    <span class="speaker-waves" aria-hidden="true"><span></span><span></span><span></span></span>
+                  </button>
+                  <button type="button" class="stop-voice-btn" id="custom-story-stop-btn" aria-label="Stop custom story voice" disabled>
+                    <span aria-hidden="true">⏹</span>
+                    <span>Stop</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity 4: Little Discoveries -->
+          <div role="tabpanel" id="panel-discover" aria-labelledby="tab-discover" hidden>
+            <div class="discover-grid">
+              <div style="padding: 1.25rem; border-radius: var(--radius-sketch-md); border: 2.5px solid var(--wood-outline); background: var(--cream); text-align: center;">
+                <div id="discover-emoji" style="font-size: 3.4rem; line-height: 1.1;" aria-hidden="true">🩺</div>
+                <h3 id="discover-tool-name" style="font-size: var(--text-xl); margin-block: 0.4rem;">Stethoscope</h3>
+                <p id="discover-clue" style="font-size: var(--text-base); color: var(--ink-soft);">Which helper uses this to listen to your heartbeat?</p>
+                <div class="story-audio-bar" style="justify-content:center; margin-block-start: 0.85rem;">
+                  <button type="button" class="speaker-btn" id="discover-speaker-btn" aria-pressed="false">
+                    <span aria-hidden="true">🔊</span>
+                    <span>Hear Clue</span>
+                  </button>
+                  <button type="button" class="stop-voice-btn" id="discover-stop-btn" aria-label="Stop discovery clue voice" disabled>
+                    <span aria-hidden="true">⏹</span>
+                    <span>Stop</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <p class="hand-note" style="margin-block-end: 0.65rem;">Tap the matching helper!</p>
+                <div class="discover-choices" id="discover-choices"></div>
+                <p id="discover-feedback" aria-live="polite" style="margin-block-start: 0.85rem; min-block-size: 2.5rem; font-family: var(--font-display); font-weight: 600;"></p>
+                <button type="button" class="btn btn-blue" id="discover-next-btn" style="margin-block-start: 0.5rem;">
+                  <span>Next Discovery</span>
+                  <span aria-hidden="true">🌟</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         6. WHAT'S INSIDE THE WARDROBE? (PRODUCT SHOWCASE)
+         ====================================================== -->
+    <section id="inside-wardrobe" class="product-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">📦 Inside the Kit</span>
+          <h2 class="section-title">What's Inside the Wardrobe?</h2>
+          <p class="section-sub">Tap any numbered pin on the prototype photograph to explore every piece of the WonderDrobe set.</p>
+        </div>
+
+        <div class="product-grid">
+          <figure class="hotspot-figure">
+            <picture>
+              <source srcset="assets/images/wardrobe-open-product.webp" type="image/webp">
+              <img
+                src="assets/images/wardrobe-open-product.jpg"
+                alt="Open WonderDrobe wooden miniature wardrobe with two plush friends on the left and hanging outfits, profession hats, and storage baskets on the right"
+                width="1400"
+                height="933"
+                loading="lazy"
+              >
+            </picture>
+            <button type="button" class="hotspot-pin" data-hotspot="1" style="inset-inline-start: 28%; inset-block-start: 52%;" aria-label="Pin 1: Two Handmade Plush Friends" aria-pressed="true">1</button>
+            <button type="button" class="hotspot-pin" data-hotspot="2" style="inset-inline-start: 50%; inset-block-start: 16%;" aria-label="Pin 2: Miniature Wooden Wardrobe" aria-pressed="false">2</button>
+            <button type="button" class="hotspot-pin" data-hotspot="3" style="inset-inline-start: 68%; inset-block-start: 33%;" aria-label="Pin 3: Removable Occupational Outfits" aria-pressed="false">3</button>
+            <button type="button" class="hotspot-pin" data-hotspot="4" style="inset-inline-start: 68%; inset-block-start: 57%;" aria-label="Pin 4: Profession Hats and Helmets" aria-pressed="false">4</button>
+            <button type="button" class="hotspot-pin" data-hotspot="5" style="inset-inline-start: 70%; inset-block-start: 73%;" aria-label="Pin 5: Woven Storage Baskets and Drawers" aria-pressed="false">5</button>
+          </figure>
+
+          <div>
+            <div class="hotspot-detail-card" id="hotspot-detail-card" aria-live="polite">
+              <span class="story-chapter-tag" id="hotspot-badge">Component 1 of 5</span>
+              <h3 id="hotspot-title" style="font-size: var(--text-xl); margin-block: 0.45rem;">Two Handmade Plush Friends</h3>
+              <p id="hotspot-summary" style="color: var(--ink-soft);">Soft, huggable plush companions with stitched smiles, braided &amp; yarn hair, and removable everyday floral outfits.</p>
+            </div>
+
+            <ul class="included-list">
+              <li>
+                <span aria-hidden="true">🧸</span>
+                <div><strong>Plush Companions:</strong> 2 soft fabric dolls with removable floral tops, hats, and shoes.</div>
+              </li>
+              <li>
+                <span aria-hidden="true">🪵</span>
+                <div><strong>Cabinet &amp; Materials:</strong> Natural-toned wooden wardrobe with hinged doors, wooden hangers, woven baskets, and fabric accessories.</div>
+              </li>
+              <li>
+                <span aria-hidden="true">📏</span>
+                <div><strong>Tabletop Wardrobe Size:</strong> 40 cm tall miniature wooden play cabinet (outer carry box: 66 cm × 44 cm) sized for playrooms and shelves.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         7. THE PARENT'S CORNER & QR-CODE EXPERIENCE
+         ====================================================== -->
+    <section id="for-parents" class="parents-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">🏡 For Parents &amp; Caregivers</span>
+          <h2 class="section-title">The Parent's Corner</h2>
+          <p class="section-sub">Clear, practical details on how WonderDrobe supports imaginative, screen-balanced play.</p>
+        </div>
+
+        <div class="parents-badge-row">
+          <span class="parent-pill">🎂 Recommended Age: 4+</span>
+          <span class="parent-pill">🧵 Soft Fabric &amp; Wood Prototype</span>
+          <span class="parent-pill">🔒 Zero Accounts or Ads</span>
+          <span class="parent-pill">🔇 No Unexpected Autoplay</span>
+        </div>
+
+        <div class="parents-grid">
+          <div class="parent-card">
+            <h3 style="font-size: var(--text-xl); margin-block-end: 0.65rem;">How WonderDrobe Works</h3>
+            <p style="color: var(--ink-soft); margin-block-end: 1rem;">
+              WonderDrobe pairs tactile dress-up dolls with gentle digital storytelling. Children choose a profession from the miniature wardrobe, dress their plush friends by hand, and optionally scan the packaging QR code to hear matching audio stories or print colouring pages.
+            </p>
+
+            <h3 style="font-size: var(--text-lg); margin-block: 1rem 0.65rem;">Materials &amp; Gentle Care</h3>
+            <p style="color: var(--ink-soft); margin-block-end: 1.25rem;">
+              Plush dolls and removable garments are crafted from soft woven and plush fabrics with embroidered facial features. Surface spot-clean fabrics with mild soap and air dry; wipe the wooden wardrobe with a soft cloth.
+            </p>
+
+            <h3 style="font-size: var(--text-lg); margin-block-end: 0.65rem;">Frequently Asked Questions</h3>
+            <div class="faq-accordion" id="faq-accordion"></div>
+          </div>
+
+          <div style="display: grid; gap: 1.5rem;">
+            <!-- QR-Code Digital Experience Card -->
+            <div class="qr-card">
+              <span class="story-chapter-tag" style="background: var(--powder-blue);">📱 QR-Connected Packaging</span>
+              <h3 style="font-size: var(--text-xl);">Scan the Box, Unlock the Story World</h3>
+              <div class="qr-flex">
+                <div class="qr-frame">
+                  <picture>
+                    <source srcset="assets/images/wonderdrobe-qr.webp" type="image/webp">
+                    <img
+                      src="assets/images/wonderdrobe-qr.jpg"
+                      alt="WonderDrobe packaging QR code linking to the mobile story experience"
+                      width="500"
+                      height="500"
+                      loading="lazy"
+                    >
+                  </picture>
+                </div>
+                <div style="flex: 1; min-inline-size: 12rem;">
+                  <p style="font-size: var(--text-sm); color: var(--ink-soft); margin-block-end: 0.75rem;">
+                    Every WonderDrobe box carries a QR tag that opens a distraction-free mobile companion with:
+                  </p>
+                  <ul style="margin: 0; padding-inline-start: 1.2rem; font-size: var(--text-sm); display: grid; gap: 0.25rem;">
+                    <li>Expressive audio stories</li>
+                    <li>Profession role-play prompts</li>
+                    <li>Printable colouring activities</li>
+                    <li>Seasonal story updates</li>
+                  </ul>
+                </div>
+              </div>
+              <button type="button" class="btn btn-blue" id="open-qr-preview-btn">
+                <span aria-hidden="true">📲</span>
+                <span>Preview Mobile QR Experience</span>
+              </button>
+            </div>
+
+            <!-- Contact & Support -->
+            <div class="parent-card">
+              <h3 style="font-size: var(--text-xl);">Contact &amp; Parent Support</h3>
+              <p style="font-size: var(--text-sm); color: var(--ink-soft); margin-block-start: 0.35rem;">
+                Questions about your WonderDrobe prototype set, replacement pieces, or school workshops? Send us a note below.
+              </p>
+
+              <form class="parent-form" id="parent-contact-form">
+                <div class="field-group">
+                  <label for="parent-name">Parent or Educator Name</label>
+                  <input id="parent-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field-group">
+                  <label for="parent-email">Email Address</label>
+                  <input id="parent-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+                </div>
+                <div class="field-group">
+                  <label for="parent-msg">Your Question</label>
+                  <textarea id="parent-msg" name="message" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-coral">Send Message</button>
+                <p id="parent-form-status" aria-live="polite" style="font-size: var(--text-sm); font-weight: 700; color: var(--leaf-deep);"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-tagline">WONDERDROBE &ndash; A LITTLE WARDROBE FOR BIG IMAGINATIONS.</p>
+      <p style="font-size: var(--text-sm); color: var(--ink-soft);">
+        Designed for ages 4+ &bull; No logins, no ads, gentle interactive storytelling.
+      </p>
+      <ul class="footer-links">
+        <li><a href="#home">Back to Wardrobe</a></li>
+        <li><a href="#our-story">Our Story</a></li>
+        <li><a href="#explore">Explore Professions</a></li>
+        <li><a href="#play-learn">Learning Corner</a></li>
+        <li><a href="#for-parents">Parent's Corner</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog for QR Mobile Experience Preview -->
+  <dialog id="qr-preview-dialog" closedby="any" aria-labelledby="qr-dialog-title">
+    <div class="dialog-header">
+      <h1 id="qr-dialog-title" style="font-size: var(--text-xl);">WonderDrobe QR Story Pass</h1>
+      <form method="dialog">
+        <button type="submit" class="audio-mini-btn" aria-label="Close QR preview">Close ✕</button>
+      </form>
+    </div>
+    <p style="font-size: var(--text-sm); color: var(--ink-soft); margin-block-end: 1rem;">
+      When families scan the QR code on the packaging, their phone opens straight into a quick, tap-friendly menu:
+    </p>
+    <div style="display: grid; gap: 0.65rem; margin-block-end: 1.15rem;">
+      <a href="#our-story" class="btn btn-butter" data-qr-jump>📖 Listen to "The Little Wardrobe of Big Dreams"</a>
+      <a href="#explore" class="btn btn-coral" data-qr-jump>🎭 Pick Today's Profession Adventure</a>
+      <a href="#play-learn" class="btn btn-green" data-qr-jump>🖍️ Open Printable Colouring Sheets</a>
+      <div style="padding: 0.85rem; border-radius: 1rem; background: var(--lavender); border: 2px solid var(--wood-outline); font-size: var(--text-sm);">
+        <strong>✨ New Story Update:</strong> <em>"Picnic on the Crescent Moon"</em> is now live in Story Time! Try building a blanket-fort rocket alongside your plush Astronauts.
+      </div>
+    </div>
+    <form method="dialog">
+      <button type="submit" class="btn btn-paper" autofocus style="inline-size: 100%;">Done Previewing</button>
+    </form>
+  </dialog>
+
+  <script defer src="js/data.js?v=4"></script>
+  <script defer src="js/illustrations.js?v=4"></script>
+  <script defer src="js/audio.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
+</body>
+</html>

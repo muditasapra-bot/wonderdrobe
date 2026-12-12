@@ -1,0 +1,72 @@
+/* WonderDrobe Design Tokens — Handcrafted Picture-Book Palette & Scale */
+:root {
+  color-scheme: light;
+
+  /* Core Paper & Ink */
+  --cream: #FFF9EE;
+  --paper: #FFFDF8;
+  --linen: #F7EBD6;
+  --ink: #2D2135;
+  --ink-soft: #54455E;
+  --ink-muted: #6C5D75;
+
+  /* Storybook Pastels & Warm Accents */
+  --butter: #FFE382;
+  --butter-deep: #F3B82D;
+  --peach: #FFD1B8;
+  --coral: #FF886B;
+  --coral-deep: #D95338;
+  --powder-blue: #CBE7FF;
+  --sky-blue: #8DC5F2;
+  --blue-deep: #246194;
+  --pink: #FFD8E3;
+  --pink-deep: #C44D6E;
+  --leaf: #C7ECC1;
+  --leaf-deep: #2E7A3C;
+  --lavender: #E4D3FC;
+  --lavender-deep: #62439C;
+
+  /* Wardrobe Wood & Brass (Warm Honey Oak from Packaging) */
+  --wood-light: #ECCB8F;
+  --wood-mid: #E0B26D;
+  --wood-dark: #BA8443;
+  --wood-outline: #5D4031;
+  --brass: #C88C4B;
+
+  /* Handmade Organic Radii */
+  --radius-sketch-lg: 2rem 2.4rem 1.85rem 2.2rem / 2.2rem 1.75rem 2.35rem 1.9rem;
+  --radius-sketch-md: 1.35rem 1.6rem 1.25rem 1.5rem / 1.5rem 1.2rem 1.55rem 1.3rem;
+  --radius-pill: 999rem;
+
+  /* Soft Storybook Shadows (warm cocoa tint, never harsh black) */
+  --shadow-paper: 0 10px 28px -8px rgb(79 44 20 / 0.14), 0 3px 0 0 rgb(79 44 20 / 0.1);
+  --shadow-lift: 0 16px 36px -10px rgb(79 44 20 / 0.2), 0 5px 0 0 rgb(79 44 20 / 0.12);
+  --shadow-btn: 0 4px 0 0 var(--wood-outline);
+
+  /* Typography */
+  --font-display: "Fredoka", "Baloo 2", "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito", "Quicksand", "SF Pro Rounded", system-ui, sans-serif;
+  --font-note: "Patrick Hand", "Bradley Hand", "Comic Sans MS", cursive, sans-serif;
+
+  /* Type Scale (rem + clamp, max <= 2.5x min) */
+  --text-xs: clamp(0.82rem, 0.78rem + 0.18vw, 0.92rem);
+  --text-sm: clamp(0.95rem, 0.9rem + 0.22vw, 1.06rem);
+  --text-base: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+  --text-lg: clamp(1.2rem, 1.05rem + 0.55vw, 1.48rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.1vw, 2.15rem);
+  --text-2xl: clamp(1.95rem, 1.45rem + 1.9vw, 3rem);
+  --text-hero: clamp(2.2rem, 1.5rem + 2.8vw, 3.65rem);
+
+  /* Layout */
+  --container: min(74rem, 100vw - 2rem);
+  --section-pad: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+
+/* Subtle paper-grain texture using inline SVG data URI */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgb(255 227 130 / 0.28), transparent 46%),
+    radial-gradient(circle at 82% 12%, rgb(203 231 255 / 0.36), transparent 44%),
+    radial-gradient(circle at 85% 78%, rgb(255 216 227 / 0.3), transparent 42%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
